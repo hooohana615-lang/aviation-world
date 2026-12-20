@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore aircraft, aviation engineering, airports and the history of flight.">
+  <title>Aviation World | Explore the Sky</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">✈</span> AVIATION <b>WORLD</b></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#aircraft">Aircraft</a><a href="#engineering">Engineering</a><a href="#airports">Airports</a><a href="#history">History</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">THE WORLD OF FLIGHT</p>
+        <h1>Discover the<br><span>World of Aviation.</span></h1>
+        <p class="hero-copy">Explore the machines, science, people and milestones that make human flight possible.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#aircraft">Explore Aircraft <span>↗</span></a>
+          <a class="text-link" href="#engineering">Discover the science</a>
+        </div>
+      </div>
+      <div class="hero-image" role="img" aria-label="Passenger aircraft flying above clouds"></div>
+      <div class="hero-caption"><span>01 / 05</span> ABOVE THE CLOUDS</div>
+    </section>
+
+    <section class="intro section-wrap">
+      <div><p class="eyebrow">A WORLD IN MOTION</p><h2>More than a way<br>to get there.</h2></div>
+      <p class="intro-copy">Aviation connects continents, advances technology and turns the impossible into everyday reality. Start exploring the systems and stories behind every flight.</p>
+    </section>
+
+    <section class="section-wrap" id="aircraft">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 — THE MACHINES</p><h2>Explore aircraft</h2></div>
+        <p>From efficient airliners to high-performance aircraft, discover the designs that shape the skies.</p>
+      </div>
+      <div class="toolbar">
+        <input id="aircraftSearch" type="search" placeholder="Search aircraft..." aria-label="Search aircraft">
+        <div class="filter-buttons" role="group" aria-label="Filter aircraft">
+          <button class="filter active" data-filter="All">All</button>
+          <button class="filter" data-filter="Airliner">Airliners</button>
+          <button class="filter" data-filter="Cargo">Cargo</button>
+          <button class="filter" data-filter="Military">Military</button>
+        </div>
+      </div>
+      <div class="aircraft-grid" id="aircraftGrid">
+        <article class="aircraft-card" data-type="Airliner" data-name="Airbus A350">
+          <div class="aircraft-photo photo-a350"><span>WIDE-BODY</span></div>
+          <div class="card-body"><p class="card-kicker">AIRBUS · AIRLINER</p><h3>Airbus A350</h3><p>A long-range, twin-engine wide-body aircraft designed for efficiency and passenger comfort.</p><button class="details-btn" data-details="a350">View overview <span>↗</span></button></div>
+        </article>
+        <article class="aircraft-card" data-type="Airliner" data-name="Boeing 787 Dreamliner">
+          <div class="aircraft-photo photo-787"><span>LONG RANGE</span></div>
+          <div class="card-body"><p class="card-kicker">BOEING · AIRLINER</p><h3>787 Dreamliner</h3><p>A modern wide-body aircraft known for its composite structure and fuel-efficient design.</p><button class="details-btn" data-details="787">View overview <span>↗</span></button></div>
+        </article>
+        <article class="aircraft-card" data-type="Cargo" data-name="Boeing 747 Freighter">
+          <div class="aircraft-photo photo-747"><span>HEAVY CARGO</span></div>
+          <div class="card-body"><p class="card-kicker">BOEING · CARGO</p><h3>747 Freighter</h3><p>A large cargo aircraft built to transport heavy and oversized freight across long distances.</p><button class="details-btn" data-details="747">View overview <span>↗</span></button></div>
+        </article>
+        <article class="aircraft-card" data-type="Military" data-name="Lockheed Martin F-16">
+          <div class="aircraft-photo photo-f16"><span>MULTIROLE</span></div>
+          <div class="card-body"><p class="card-kicker">LOCKHEED MARTIN · MILITARY</p><h3>F-16 Fighting Falcon</h3><p>A single-engine multirole fighter aircraft used by air forces around the world.</p><button class="details-btn" data-details="f16">View overview <span>↗</span></button></div>
+        </article>
+      </div>
+      <p class="no-results" id="noResults" hidden>No aircraft match your search.</p>
+    </section>
+
+    <section class="engineering-section" id="engineering">
+      <div class="section-wrap engineering-layout">
+        <div><p class="eyebrow">02 — THE SCIENCE</p><h2>Engineering<br>makes flight<br><span>possible.</span></h2><p class="engineering-copy">A flight is the result of many systems working together: aerodynamics, propulsion, structures, avionics and control.</p></div>
+        <div class="engineering-list">
+          <article><span>01</span><div><h3>Aerodynamics</h3><p>How airflow around wings and bodies creates lift and drag.</p></div><b>↗</b></article>
+          <article><span>02</span><div><h3>Propulsion</h3><p>How engines produce the thrust required for flight.</p></div><b>↗</b></article>
+          <article><span>03</span><div><h3>Avionics</h3><p>The electronic systems that support navigation, communication and flight control.</p></div><b>↗</b></article>
+          <article><span>04</span><div><h3>Flight controls</h3><p>How pilots and automated systems guide an aircraft safely.</p></div><b>↗</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap airports-section" id="airports">
+      <div class="section-heading"><div><p class="eyebrow">03 — GLOBAL CONNECTIONS</p><h2>Airports & airlines</h2></div><p>Airports are the gateways of the aviation network, connecting people and places around the world.</p></div>
+      <div class="stats-grid">
+        <div><span class="stat-icon">⌖</span><h3>Airports</h3><p>Runways, terminals, navigation aids and ground operations work together to keep journeys moving.</p></div>
+        <div><span class="stat-icon">✈</span><h3>Airlines</h3><p>Airline networks coordinate fleets, crews, schedules and passenger services across regions.</p></div>
+        <div><span class="stat-icon">◎</span><h3>Air traffic</h3><p>Air traffic management helps aircraft move safely and efficiently through shared airspace.</p></div>
+      </div>
+    </section>
+
+    <section class="history-section" id="history">
+      <div class="section-wrap history-layout">
+        <div><p class="eyebrow">04 — THE JOURNEY</p><h2>A century of<br><span>looking up.</span></h2></div>
+        <div class="timeline">
+          <article><time>1903</time><div><h3>The first powered flight</h3><p>The Wright brothers achieve a controlled, powered flight, marking a turning point in aviation.</p></div></article>
+          <article><time>1950s</time><div><h3>The jet age</h3><p>Jet-powered commercial travel begins transforming long-distance transportation.</p></div></article>
+          <article><time>Today</time><div><h3>A connected world</h3><p>Modern aviation continues to evolve through digital systems, new materials and efficiency research.</p></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">✈</span> AVIATION <b>WORLD</b></a><p>Explore. Learn. Look beyond the horizon.</p><span>© 2026 Aviation World</span></footer>
+
+  <dialog id="aircraftDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
+    <p class="eyebrow">AIRCRAFT OVERVIEW</p><h2 id="dialogTitle"></h2><p id="dialogText"></p>
+  </dialog>
+</body>
+</html>
