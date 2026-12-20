@@ -1,115 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore aircraft, aviation engineering, airports and the history of flight.">
-  <title>Aviation World | Explore the Sky</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore 28 remarkable aircraft from around the world, with specifications, histories and photo references.">
+<meta name="theme-color" content="#071421">
+<title>Aviation World Global | Explore the World's Aircraft</title>
+<style>
+:root{--bg:#071421;--panel:#0d2030;--panel2:#10283b;--line:#1c3a50;--text:#eef6fb;--muted:#a9bdcb;--cyan:#56d5e8;--gold:#f0bd68;--shadow:0 18px 55px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#16415b 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}a{color:inherit}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#071421eF;border-bottom:1px solid #ffffff14;backdrop-filter:blur(16px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:.12em;font-size:15px}.brand span{color:var(--cyan)}.nav a{text-decoration:none;color:var(--muted);font-size:13px;margin-left:20px}.nav a:hover{color:white}
+.hero{padding:82px 0 52px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.02;letter-spacing:-.045em;margin:17px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{max-width:620px;color:var(--muted);font-size:16px}.hero-art{min-height:320px;border:1px solid var(--line);border-radius:22px;background:#081725;position:relative;overflow:hidden;display:flex;align-items:flex-end;box-shadow:var(--shadow)}.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;display:block}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06142100 25%,#061421d9 100%)}.hero-label{position:relative;z-index:1;margin:0 18px 17px;color:#e2f4fa;font-size:10px;letter-spacing:.16em;text-shadow:0 2px 8px #000;line-height:1.7}.hero-label a{color:#b9eaff;text-decoration:underline;text-underline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5px 0 55px}.stat{padding:17px 20px;background:#0c1d2b;border:1px solid var(--line);border-radius:13px}.stat strong{display:block;font-size:25px;color:var(--cyan)}.stat span{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-head h2{font-size:29px;margin:5px 0}.section-head p{margin:0;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.search{flex:1;min-width:210px;background:#0d2030;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:white;font:inherit;outline:none}.search:focus{border-color:var(--cyan)}select{background:#0d2030;border:1px solid var(--line);border-radius:10px;color:white;padding:0 14px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(160deg,#10283a,#0a1b29);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s;cursor:pointer}.card:hover{transform:translateY(-5px);border-color:#56d5e888;box-shadow:var(--shadow)}.photo{height:190px;background:linear-gradient(135deg,#173b51,#0b1b29);position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}.photo img.loaded{opacity:1}.photo .fallback{position:absolute;inset:0;display:grid;place-items:center;color:#9bb8c8;font-size:10px;font-weight:800;letter-spacing:.2em}.photo .fallback:after{content:"AIRCRAFT PHOTO"}.tag{position:absolute;top:12px;left:12px;background:#071421d9;border:1px solid #ffffff22;padding:5px 9px;border-radius:30px;font-size:10px;letter-spacing:.08em}.card-body{padding:17px}.year{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.1em}.card h3{font-size:18px;margin:6px 0 4px}.maker{color:var(--muted);font-size:12px}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid #ffffff12;color:var(--muted);font-size:11px}.details-link{color:var(--cyan);font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:45px}.note{margin:35px 0 65px;padding:16px 18px;border:1px solid #725d34;background:#30281766;border-radius:12px;color:#d9c79f;font-size:12px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:50;background:#020910d9;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(900px,100%);max-height:92vh;overflow:auto;background:#0b1d2b;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.modal-top{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1d2b;z-index:2}.close{border:1px solid var(--line);background:#122b3e;color:white;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:18px}.modal-content{padding:22px}.profile-cover{height:220px;background:linear-gradient(135deg,#173b51,#0b1b29);border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative;margin-bottom:16px}.profile-cover img{width:100%;height:100%;object-fit:cover;display:block}.profile-cover:after{content:"AIRCRAFT PROFILE";position:absolute;left:15px;bottom:13px;padding:6px 10px;border-radius:5px;background:#061421c9;color:#eaf7fc;font-size:10px;font-weight:800;letter-spacing:.18em}.detail-photo{height:310px;background:linear-gradient(135deg,#173b51,#0b1b29);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}.detail-photo img{width:100%;height:100%;object-fit:cover;display:block}.detail-photo:empty:after{content:"AIRCRAFT PHOTOGRAPH";display:grid;place-items:center;height:100%;color:#9bb8c8;font-size:10px;letter-spacing:.2em}.modal-content h2{font-size:30px;margin:18px 0 3px}.detail-maker{color:var(--cyan);font-size:13px}.detail-desc{color:var(--muted);max-width:780px}.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.spec{background:#10283a;border:1px solid var(--line);padding:12px;border-radius:10px}.spec small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.spec strong{font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-block;text-decoration:none;border:1px solid var(--line);background:#10283a;color:white;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}.btn.primary{background:var(--cyan);color:#06131d;border-color:var(--cyan)}.source{font-size:11px;color:var(--muted);margin-top:15px;overflow-wrap:anywhere}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:210px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{height:62px}.nav a{margin-left:10px;font-size:11px}.hero{padding:45px 0 30px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.stat span{font-size:9px}.grid{grid-template-columns:1fr}.photo{height:210px}.section-head{display:block}.specs{grid-template-columns:repeat(2,1fr)}.detail-photo{height:210px}.profile-cover{height:165px}.modal{padding:9px}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home"><span class="brand-mark">✈</span> AVIATION <b>WORLD</b></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    <nav id="mainNav">
-      <a href="#home">Home</a><a href="#aircraft">Aircraft</a><a href="#engineering">Engineering</a><a href="#airports">Airports</a><a href="#history">History</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="eyebrow">THE WORLD OF FLIGHT</p>
-        <h1>Discover the<br><span>World of Aviation.</span></h1>
-        <p class="hero-copy">Explore the machines, science, people and milestones that make human flight possible.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#aircraft">Explore Aircraft <span>↗</span></a>
-          <a class="text-link" href="#engineering">Discover the science</a>
-        </div>
-      </div>
-      <div class="hero-image" role="img" aria-label="Passenger aircraft flying above clouds"></div>
-      <div class="hero-caption"><span>01 / 05</span> ABOVE THE CLOUDS</div>
-    </section>
-
-    <section class="intro section-wrap">
-      <div><p class="eyebrow">A WORLD IN MOTION</p><h2>More than a way<br>to get there.</h2></div>
-      <p class="intro-copy">Aviation connects continents, advances technology and turns the impossible into everyday reality. Start exploring the systems and stories behind every flight.</p>
-    </section>
-
-    <section class="section-wrap" id="aircraft">
-      <div class="section-heading">
-        <div><p class="eyebrow">01 — THE MACHINES</p><h2>Explore aircraft</h2></div>
-        <p>From efficient airliners to high-performance aircraft, discover the designs that shape the skies.</p>
-      </div>
-      <div class="toolbar">
-        <input id="aircraftSearch" type="search" placeholder="Search aircraft..." aria-label="Search aircraft">
-        <div class="filter-buttons" role="group" aria-label="Filter aircraft">
-          <button class="filter active" data-filter="All">All</button>
-          <button class="filter" data-filter="Airliner">Airliners</button>
-          <button class="filter" data-filter="Cargo">Cargo</button>
-          <button class="filter" data-filter="Military">Military</button>
-        </div>
-      </div>
-      <div class="aircraft-grid" id="aircraftGrid">
-        <article class="aircraft-card" data-type="Airliner" data-name="Airbus A350">
-          <div class="aircraft-photo photo-a350"><span>WIDE-BODY</span></div>
-          <div class="card-body"><p class="card-kicker">AIRBUS · AIRLINER</p><h3>Airbus A350</h3><p>A long-range, twin-engine wide-body aircraft designed for efficiency and passenger comfort.</p><button class="details-btn" data-details="a350">View overview <span>↗</span></button></div>
-        </article>
-        <article class="aircraft-card" data-type="Airliner" data-name="Boeing 787 Dreamliner">
-          <div class="aircraft-photo photo-787"><span>LONG RANGE</span></div>
-          <div class="card-body"><p class="card-kicker">BOEING · AIRLINER</p><h3>787 Dreamliner</h3><p>A modern wide-body aircraft known for its composite structure and fuel-efficient design.</p><button class="details-btn" data-details="787">View overview <span>↗</span></button></div>
-        </article>
-        <article class="aircraft-card" data-type="Cargo" data-name="Boeing 747 Freighter">
-          <div class="aircraft-photo photo-747"><span>HEAVY CARGO</span></div>
-          <div class="card-body"><p class="card-kicker">BOEING · CARGO</p><h3>747 Freighter</h3><p>A large cargo aircraft built to transport heavy and oversized freight across long distances.</p><button class="details-btn" data-details="747">View overview <span>↗</span></button></div>
-        </article>
-        <article class="aircraft-card" data-type="Military" data-name="Lockheed Martin F-16">
-          <div class="aircraft-photo photo-f16"><span>MULTIROLE</span></div>
-          <div class="card-body"><p class="card-kicker">LOCKHEED MARTIN · MILITARY</p><h3>F-16 Fighting Falcon</h3><p>A single-engine multirole fighter aircraft used by air forces around the world.</p><button class="details-btn" data-details="f16">View overview <span>↗</span></button></div>
-        </article>
-      </div>
-      <p class="no-results" id="noResults" hidden>No aircraft match your search.</p>
-    </section>
-
-    <section class="engineering-section" id="engineering">
-      <div class="section-wrap engineering-layout">
-        <div><p class="eyebrow">02 — THE SCIENCE</p><h2>Engineering<br>makes flight<br><span>possible.</span></h2><p class="engineering-copy">A flight is the result of many systems working together: aerodynamics, propulsion, structures, avionics and control.</p></div>
-        <div class="engineering-list">
-          <article><span>01</span><div><h3>Aerodynamics</h3><p>How airflow around wings and bodies creates lift and drag.</p></div><b>↗</b></article>
-          <article><span>02</span><div><h3>Propulsion</h3><p>How engines produce the thrust required for flight.</p></div><b>↗</b></article>
-          <article><span>03</span><div><h3>Avionics</h3><p>The electronic systems that support navigation, communication and flight control.</p></div><b>↗</b></article>
-          <article><span>04</span><div><h3>Flight controls</h3><p>How pilots and automated systems guide an aircraft safely.</p></div><b>↗</b></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-wrap airports-section" id="airports">
-      <div class="section-heading"><div><p class="eyebrow">03 — GLOBAL CONNECTIONS</p><h2>Airports & airlines</h2></div><p>Airports are the gateways of the aviation network, connecting people and places around the world.</p></div>
-      <div class="stats-grid">
-        <div><span class="stat-icon">⌖</span><h3>Airports</h3><p>Runways, terminals, navigation aids and ground operations work together to keep journeys moving.</p></div>
-        <div><span class="stat-icon">✈</span><h3>Airlines</h3><p>Airline networks coordinate fleets, crews, schedules and passenger services across regions.</p></div>
-        <div><span class="stat-icon">◎</span><h3>Air traffic</h3><p>Air traffic management helps aircraft move safely and efficiently through shared airspace.</p></div>
-      </div>
-    </section>
-
-    <section class="history-section" id="history">
-      <div class="section-wrap history-layout">
-        <div><p class="eyebrow">04 — THE JOURNEY</p><h2>A century of<br><span>looking up.</span></h2></div>
-        <div class="timeline">
-          <article><time>1903</time><div><h3>The first powered flight</h3><p>The Wright brothers achieve a controlled, powered flight, marking a turning point in aviation.</p></div></article>
-          <article><time>1950s</time><div><h3>The jet age</h3><p>Jet-powered commercial travel begins transforming long-distance transportation.</p></div></article>
-          <article><time>Today</time><div><h3>A connected world</h3><p>Modern aviation continues to evolve through digital systems, new materials and efficiency research.</p></div></article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer><a class="brand" href="#home"><span class="brand-mark">✈</span> AVIATION <b>WORLD</b></a><p>Explore. Learn. Look beyond the horizon.</p><span>© 2026 Aviation World</span></footer>
-
-  <dialog id="aircraftDialog">
-    <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
-    <p class="eyebrow">AIRCRAFT OVERVIEW</p><h2 id="dialogTitle"></h2><p id="dialogText"></p>
-  </dialog>
-</body>
-</html>
+<header><div class="wrap nav"><div class="brand">AVIATION <span>WORLD</span> GLOBAL</div><nav><a href="#fleet">Aircraft</a><a href="#about">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow">A global aircraft encyclopedia</div><h1>Discover the<br><em>world of flight.</em></h1><p>Explore remarkable commercial, military, business and experimental aircraft from across the globe. Discover their stories, roles and key specifications.</p></div>
+<div class="hero-art" aria-label="Real photograph of an Air China Airbus A350 approaching Frankfurt Airport"><img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Airbus_A350.jpg" alt="Air China Airbus A350 landing at Frankfurt Airport" fetchpriority="high"><div class="hero-label">ENGINEERING · HISTORY · INNOVATION<br>Photo: AndrewDawes · <a href="https://commons.wikimedia.org/wiki/File:Airbus_A350.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons · CC BY-SA 4.0</a></div></div>
+</section>
+<div class="stats"><div class="stat"><strong>28</strong><span>Featured aircraft</span></div><div class="stat"><strong>Global</strong><span>Worldwide coverage</span></div><div class="stat"><strong>1890s–2020s</strong><span>History of flight</span></div></div>
+<section id="fleet">
+<div class="section-head"><div><div class="eyebrow">Explore the collection</div><h2>Aircraft directory</h2><p>Newest designs first · Select any aircraft for its profile.</p></div></div>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Search aircraft, manufacturer or role..." aria-label="Search aircraft"><select id="category" aria-label="Filter by category"><option value="all">All categories</option><option>Commercial</option><option>Military</option><option>Business</option><option>Experimental</option><option>Historic</option></select></div>
+<div id="aircraftGrid" class="grid" aria-live="polite"></div>
+</section>
+<section id="about" class="note"><strong>Photo and rights note:</strong> Aircraft photographs are retrieved from Wikimedia Commons when you are online. Each photo links to its source and displays available author/licence information in the aircraft profile. Before commercial publication or resale, verify the licence and attribution requirements for every selected image and confirm all factual specifications with primary sources.</section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="yearNow"></span> AVIATION WORLD GLOBAL · Independent educational project</span><span>Built with HTML, CSS & JavaScript · No installation required</span></div></footer>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-top"><strong>Aircraft profile</strong><button class="close" id="closeModal" aria-label="Close">×</button></div><div class="modal-content" id="modalContent"></div></div></div>
+<script>
+"use strict";
+const aircraft = [
+{id:1,name:"Boeing 777X",maker:"Boeing",year:2025,category:"Commercial",role:"Wide-body airliner",country:"United States",description:"The 777X family is Boeing's next-generation wide-body aircraft programme, featuring a composite wing with folding wingtips and GE9X engines. Entry into service timing remains subject to certification and programme updates.",range:"Programme target: long-haul",engines:"2 × GE9X",crew:"Flight crew: 2",query:"Boeing 777X aircraft"},
+{id:2,name:"Airbus A321XLR",maker:"Airbus",year:2024,category:"Commercial",role:"Long-range narrow-body airliner",country:"Multinational / Europe",description:"The A321XLR extends the A320neo family with additional range capability, allowing airlines to serve longer, thinner routes with a single-aisle aircraft.",range:"Up to about 4,700 nmi",engines:"2 × LEAP-1A or PW1100G-JM",crew:"Flight crew: 2",query:"Airbus A321XLR"},
+{id:3,name:"COMAC C919",maker:"COMAC",year:2023,category:"Commercial",role:"Narrow-body airliner",country:"China",description:"China's C919 is a twin-engine single-aisle passenger aircraft designed for the domestic and international short-to-medium-haul market.",range:"About 4,075 km (variant dependent)",engines:"2 × CFM LEAP-1C",crew:"Flight crew: 2",query:"COMAC C919 aircraft"},
+{id:4,name:"Airbus A350-1000",maker:"Airbus",year:2018,category:"Commercial",role:"Wide-body long-haul airliner",country:"Multinational / Europe",description:"The largest A350 variant combines a composite airframe, advanced aerodynamics and Rolls-Royce Trent XWB engines for long-haul operations.",range:"About 8,700 nmi",engines:"2 × Rolls-Royce Trent XWB-97",crew:"Flight crew: 2",query:"Airbus A350 1000"},
+{id:5,name:"Boeing 787-10 Dreamliner",maker:"Boeing",year:2018,category:"Commercial",role:"Wide-body airliner",country:"United States",description:"The longest member of the 787 family uses extensive composite materials, efficient turbofan engines and a modern passenger cabin for high-capacity long-haul routes.",range:"About 6,330 nmi",engines:"2 × GEnx-1B or Trent 1000",crew:"Flight crew: 2",query:"Boeing 787-10 Dreamliner"},
+{id:6,name:"Sukhoi Su-57",maker:"Sukhoi",year:2020,category:"Military",role:"Stealth multirole fighter",country:"Russia",description:"The Su-57 is a fifth-generation multirole combat aircraft developed by Sukhoi. Publicly available performance and configuration details vary by source.",range:"Public figures vary",engines:"2 × Saturn AL-41F1 family (reported)",crew:"Crew: 1",query:"Sukhoi Su-57 fighter"},
+{id:7,name:"Chengdu J-20",maker:"Chengdu Aerospace Corporation",year:2017,category:"Military",role:"Stealth air-superiority fighter",country:"China",description:"The J-20 is a fifth-generation stealth fighter operated by the People's Liberation Army Air Force. Many detailed performance characteristics remain undisclosed.",range:"Not officially published",engines:"Twin turbofan engines",crew:"Crew: 1",query:"Chengdu J-20 fighter"},
+{id:8,name:"Airbus A330neo",maker:"Airbus",year:2018,category:"Commercial",role:"Wide-body airliner",country:"Multinational / Europe",description:"The A330neo updates the A330 platform with new-generation Rolls-Royce Trent 7000 engines, aerodynamic refinements and cabin improvements.",range:"Up to about 7,200 nmi (A330-900)",engines:"2 × Rolls-Royce Trent 7000",crew:"Flight crew: 2",query:"Airbus A330neo"},
+{id:9,name:"Boeing 737 MAX 8",maker:"Boeing",year:2017,category:"Commercial",role:"Narrow-body airliner",country:"United States",description:"The 737 MAX 8 is part of Boeing's re-engined 737 family, designed for short- and medium-haul airline operations.",range:"About 3,550 nmi",engines:"2 × CFM LEAP-1B",crew:"Flight crew: 2",query:"Boeing 737 MAX 8"},
+{id:10,name:"Airbus A320neo",maker:"Airbus",year:2016,category:"Commercial",role:"Narrow-body airliner",country:"Multinational / Europe",description:"The A320neo introduced new engine options and aerodynamic improvements to the A320 family, reducing fuel consumption compared with earlier versions.",range:"About 3,400 nmi (variant dependent)",engines:"2 × LEAP-1A or PW1100G-JM",crew:"Flight crew: 2",query:"Airbus A320neo"},
+{id:11,name:"Lockheed Martin F-35 Lightning II",maker:"Lockheed Martin",year:2015,category:"Military",role:"Stealth multirole combat aircraft",country:"United States",description:"The F-35 is a family of fifth-generation stealth combat aircraft in conventional, short take-off/vertical landing and carrier variants.",range:"Variant and mission dependent",engines:"1 × Pratt & Whitney F135",crew:"Crew: 1",query:"F-35 Lightning II aircraft"},
+{id:12,name:"Airbus A350-900",maker:"Airbus",year:2015,category:"Commercial",role:"Wide-body long-haul airliner",country:"Multinational / Europe",description:"The A350-900 is a long-range twin-engine airliner with a carbon-fibre-reinforced polymer fuselage and wings and advanced systems.",range:"About 8,100 nmi",engines:"2 × Rolls-Royce Trent XWB-84",crew:"Flight crew: 2",query:"Airbus A350-900"},
+{id:13,name:"Boeing 787-9 Dreamliner",maker:"Boeing",year:2014,category:"Commercial",role:"Wide-body airliner",country:"United States",description:"The 787-9 adds capacity and range to the Dreamliner family while retaining its composite structure and fuel-efficient systems.",range:"About 7,565 nmi",engines:"2 × GEnx-1B or Trent 1000",crew:"Flight crew: 2",query:"Boeing 787-9 Dreamliner"},
+{id:14,name:"Dassault Rafale",maker:"Dassault Aviation",year:2001,category:"Military",role:"Omnirole multirole fighter",country:"France",description:"The Rafale is a twin-engine, canard-delta-wing multirole fighter designed for carrier and land-based operations.",range:"Mission dependent",engines:"2 × Snecma M88",crew:"Crew: 1 or 2",query:"Dassault Rafale fighter"},
+{id:15,name:"Eurofighter Typhoon",maker:"Eurofighter consortium",year:2003,category:"Military",role:"Multirole fighter",country:"European consortium",description:"The Typhoon is a twin-engine, canard-delta-wing combat aircraft developed by a European consortium for air defence and multirole missions.",range:"Mission dependent",engines:"2 × Eurojet EJ200",crew:"Crew: 1 or 2",query:"Eurofighter Typhoon aircraft"},
+{id:16,name:"Airbus A380",maker:"Airbus",year:2007,category:"Commercial",role:"Double-deck wide-body airliner",country:"Multinational / Europe",description:"The A380 is the world's largest passenger airliner to enter production, featuring two full-length passenger decks and four engines.",range:"About 8,000 nmi",engines:"4 × Engine Alliance GP7200 or Rolls-Royce Trent 900",crew:"Flight crew: 2",query:"Airbus A380 aircraft"},
+{id:17,name:"Boeing 777-300ER",maker:"Boeing",year:2004,category:"Commercial",role:"Long-range wide-body airliner",country:"United States",description:"The 777-300ER is a high-capacity long-range member of the 777 family and became a major aircraft for international airline routes.",range:"About 7,370 nmi",engines:"2 × GE90-115B",crew:"Flight crew: 2",query:"Boeing 777-300ER"},
+{id:18,name:"Embraer E-Jet E2",maker:"Embraer",year:2018,category:"Commercial",role:"Regional / short-haul jet family",country:"Brazil",description:"The E2 family updates Embraer's E-Jets with new-generation engines, revised wings and updated systems for regional and short-haul markets.",range:"Variant dependent",engines:"2 × Pratt & Whitney PW1700G/PW1900G",crew:"Flight crew: 2",query:"Embraer E195-E2 aircraft"},
+{id:19,name:"Pilatus PC-24",maker:"Pilatus Aircraft",year:2018,category:"Business",role:"Super versatile light business jet",country:"Switzerland",description:"The PC-24 is a twin-engine business jet designed for flexibility, including operations from certain shorter and unpaved runways.",range:"About 2,000 nmi",engines:"2 × Williams FJ44-4A",crew:"Flight crew: 1 or 2",query:"Pilatus PC-24 jet"},
+{id:20,name:"HondaJet Elite II",maker:"Honda Aircraft Company",year:2022,category:"Business",role:"Very light business jet",country:"Japan / United States",description:"The HondaJet uses an unusual over-the-wing engine-mount configuration and a composite fuselage in the very-light-jet class.",range:"About 1,547 nmi",engines:"2 × GE Honda HF120",crew:"Flight crew: 1 or 2",query:"HondaJet Elite II"},
+{id:21,name:"Cirrus Vision Jet",maker:"Cirrus Aircraft",year:2016,category:"Business",role:"Single-engine personal jet",country:"United States",description:"The Vision Jet is a single-engine personal jet with a composite airframe and the Cirrus Airframe Parachute System.",range:"About 1,275 nmi",engines:"1 × Williams FJ33",crew:"Flight crew: 1",query:"Cirrus Vision Jet"},
+{id:22,name:"Boeing 747-8",maker:"Boeing",year:2012,category:"Commercial",role:"Large wide-body airliner / freighter",country:"United States",description:"The 747-8 is the latest and longest production version of the iconic 747 family, offered in passenger and freighter variants.",range:"About 7,730 nmi (Intercontinental)",engines:"4 × GEnx-2B",crew:"Flight crew: 2",query:"Boeing 747-8 aircraft"},
+{id:23,name:"Antonov An-225 Mriya",maker:"Antonov",year:1988,category:"Historic",role:"Heavy strategic airlift",country:"Ukraine",description:"The An-225 was a unique six-engine strategic airlifter built to transport exceptionally large payloads. The sole completed aircraft was destroyed in 2022.",range:"Historical published figures vary",engines:"6 × Progress D-18T",crew:"Flight crew: 6",query:"Antonov An-225 Mriya"},
+{id:24,name:"Northrop B-2 Spirit",maker:"Northrop Grumman",year:1997,category:"Military",role:"Stealth strategic bomber",country:"United States",description:"The B-2 is a flying-wing stealth bomber designed to penetrate sophisticated air-defence environments. Detailed capabilities are classified.",range:"Public figures vary",engines:"4 × General Electric F118",crew:"Crew: 2",query:"Northrop B-2 Spirit bomber"},
+{id:25,name:"Lockheed Martin F-22 Raptor",maker:"Lockheed Martin",year:2005,category:"Military",role:"Stealth air-superiority fighter",country:"United States",description:"The F-22 is a fifth-generation air-superiority fighter combining stealth shaping, supercruise capability and integrated avionics.",range:"Public figures vary",engines:"2 × Pratt & Whitney F119",crew:"Crew: 1",query:"F-22 Raptor aircraft"},
+{id:26,name:"Boeing C-17 Globemaster III",maker:"Boeing / McDonnell Douglas",year:1995,category:"Military",role:"Strategic and tactical airlifter",country:"United States",description:"The C-17 is a large military transport aircraft designed to carry outsized cargo and operate from relatively short airfields.",range:"Mission dependent",engines:"4 × Pratt & Whitney F117",crew:"Flight crew: 3",query:"Boeing C-17 Globemaster III"},
+{id:27,name:"Concorde",maker:"Aérospatiale / BAC",year:1976,category:"Historic",role:"Supersonic passenger airliner",country:"United Kingdom / France",description:"Concorde was a turbojet-powered supersonic passenger aircraft that operated scheduled transatlantic services until 2003.",range:"About 3,900 nmi",engines:"4 × Rolls-Royce/Snecma Olympus 593",crew:"Flight crew: 3",query:"Concorde supersonic aircraft"},
+{id:28,name:"Boeing 747",maker:"Boeing",year:1970,category:"Historic",role:"Wide-body passenger / cargo aircraft",country:"United States",description:"The original 747 helped make wide-body air travel widely available and became one of the most recognisable aircraft designs in aviation history.",range:"Variant dependent",engines:"4 × turbofan engines",crew:"Flight crew: 3 (early variants)",query:"Boeing 747 classic aircraft"}
+];
+const grid=document.getElementById("aircraftGrid"),search=document.getElementById("search"),category=document.getElementById("category");
+const imageCache=new Map();
+function safeText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function commonsImage(query){
+ if(imageCache.has(query)) return imageCache.get(query);
+ const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+query)+"&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&format=json&origin=*";
+ try{
+  const response=await fetch(url,{headers:{"Accept":"application/json"}});
+  if(!response.ok) throw new Error("Image service unavailable");
+  const data=await response.json();
+  const pages=Object.values(data.query?.pages||{});
+  const candidate=pages.find(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url);
+  if(!candidate) throw new Error("No photo found");
+  const info=candidate.imageinfo[0],meta=info.extmetadata||{};
+  const result={url:info.thumburl||info.url,source:info.descriptionurl||"https://commons.wikimedia.org",author:(meta.Artist?.value||"Author not listed").replace(/<[^>]*>/g,""),license:(meta.LicenseShortName?.value||"Check source page").replace(/<[^>]*>/g,""),title:candidate.title||query};
+  imageCache.set(query,result);return result;
+ }catch(e){imageCache.set(query,null);return null;}
+}
+function render(){
+ const term=search.value.trim().toLowerCase(),cat=category.value;
+ const filtered=aircraft.filter(a=>(cat==="all"||a.category===cat)&&[a.name,a.maker,a.role,a.country].join(" ").toLowerCase().includes(term));
+ grid.innerHTML=filtered.length?"":"<div class='empty'>No aircraft match your search. Try another name or category.</div>";
+ filtered.forEach(a=>{
+  const card=document.createElement("article");card.className="card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Open "+a.name);
+  card.innerHTML=`<div class="photo"><div class="fallback" aria-hidden="true"></div><img alt="${safeText(a.name)} aircraft photograph" loading="lazy"></div><div class="card-body"><div class="year">${a.year} · ${safeText(a.category.toUpperCase())}</div><h3>${safeText(a.name)}</h3><div class="maker">${safeText(a.maker)} · ${safeText(a.country)}</div><div class="card-foot"><span>${safeText(a.role)}</span><span class="details-link">VIEW PROFILE ↗</span></div></div>`;
+  const open=()=>showDetails(a);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  grid.appendChild(card);
+  const img=card.querySelector("img");
+  commonsImage(a.query).then(photo=>{if(photo&&img.isConnected){img.src=photo.url;img.onload=()=>img.classList.add("loaded");img.onerror=()=>{img.removeAttribute("src");};}});
+ });
+}
+function showDetails(a){
+ const modal=document.getElementById("modal"),content=document.getElementById("modalContent");
+ content.innerHTML=`<div class="profile-cover"><img id="profileCoverImage" alt="${safeText(a.name)} profile photograph" loading="eager"></div><div class="detail-photo"><img id="detailImage" alt="${safeText(a.name)} aircraft photograph" loading="eager"></div><div class="year" style="margin-top:20px">${a.year} · ${safeText(a.category.toUpperCase())}</div><h2 id="modalTitle">${safeText(a.name)}</h2><div class="detail-maker">${safeText(a.maker)} · ${safeText(a.country)}</div><p class="detail-desc">${safeText(a.description)}</p><div class="specs"><div class="spec"><small>Aircraft role</small><strong>${safeText(a.role)}</strong></div><div class="spec"><small>Range</small><strong>${safeText(a.range)}</strong></div><div class="spec"><small>Powerplant</small><strong>${safeText(a.engines)}</strong></div><div class="spec"><small>Crew</small><strong>${safeText(a.crew)}</strong></div><div class="spec"><small>Manufacturer</small><strong>${safeText(a.maker)}</strong></div><div class="spec"><small>First service / era</small><strong>${a.year}</strong></div></div><div class="actions"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.name+" aircraft documentary")}">Watch aircraft videos ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=${encodeURIComponent(a.query)}">More photo references ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(a.name+" official specifications")}">Research specifications ↗</a></div><div class="source" id="photoCredit">Loading aircraft photographs and source details…</div>`;
+ modal.classList.add("open");document.body.style.overflow="hidden";
+ const cover=document.getElementById("profileCoverImage"),detail=document.getElementById("detailImage"),credit=document.getElementById("photoCredit");
+ Promise.all([commonsImage(a.query+" in flight"),commonsImage(a.query)]).then(([coverPhoto,detailPhoto])=>{
+  const primary=detailPhoto||coverPhoto;
+  if(coverPhoto){cover.src=coverPhoto.url;}else if(primary){cover.src=primary.url;}else{cover.style.display="none";}
+  if(primary){detail.src=primary.url;}else{detail.style.display="none";}
+  const photos=[coverPhoto,detailPhoto].filter(Boolean);
+  if(photos.length){const p=photos[0];credit.innerHTML=`Photo source: <a target="_blank" rel="noopener noreferrer" href="${safeText(p.source)}">Wikimedia Commons source page</a> · Author: ${safeText(p.author)} · Licence: ${safeText(p.license)}. Verify terms on the source page before commercial use.`;}
+  else{credit.textContent="No matching Commons photograph loaded. Use “More photo references” to browse available aircraft images.";}
+ });
+}
+function closeModal(){document.getElementById("modal").classList.remove("open");document.body.style.overflow="";}
+search.addEventListener("input",render);category.addEventListener("change",render);document.getElementById("closeModal").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+document.getElementById("yearNow").textContent=new Date().getFullYear();
+render();
+</script>
+</body></html>
